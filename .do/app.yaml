@@ -1,0 +1,37 @@
+name: start-strong-90
+region: nyc
+
+services:
+  - name: web
+    github:
+      repo: bikramkgupta/start-strong-90
+      branch: main
+      deploy_on_push: true
+    build_command: pnpm install && pnpm run build
+    run_command: pnpm run start
+    http_port: 3000
+    instance_size_slug: apps-s-1vcpu-1gb
+    instance_count: 1
+    health_check:
+      http_path: /
+    envs:
+      - key: DATABASE_URL
+        scope: RUN_TIME
+        value: ${db.DATABASE_URL}
+      - key: SESSION_SECRET
+        scope: RUN_TIME
+        value: "k8s7d2f9a3b1e6c4h0j5m7n2p8q4r1t6u9v3w5x0y2z"
+      - key: APP_URL
+        scope: RUN_TIME
+        value: ${APP_URL}
+      - key: NODE_ENV
+        scope: RUN_AND_BUILD_TIME
+        value: "production"
+
+databases:
+  - name: db
+    engine: PG
+    production: true
+    cluster_name: start-strong-90-db
+    db_name: start_strong
+    db_user: doadmin
