@@ -17,21 +17,13 @@ services:
     envs:
       - key: DATABASE_URL
         scope: RUN_TIME
-        value: ${db.DATABASE_URL}
+        value: "${DATABASE_URL}"
       - key: SESSION_SECRET
         scope: RUN_TIME
-        value: "k8s7d2f9a3b1e6c4h0j5m7n2p8q4r1t6u9v3w5x0y2z"
+        value: "${SESSION_SECRET}"
       - key: APP_URL
         scope: RUN_TIME
         value: ${APP_URL}
       - key: NODE_ENV
         scope: RUN_AND_BUILD_TIME
         value: "production"
-
-databases:
-  - name: db
-    engine: PG
-    production: true
-    cluster_name: start-strong-90-db
-    db_name: start_strong
-    db_user: doadmin
