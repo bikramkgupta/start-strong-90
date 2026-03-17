@@ -20,9 +20,9 @@ export const registerSchema = z.object({
     .transform((v) => (v === "" ? undefined : v)),
   email: z
     .string()
-    .email("Invalid email address")
     .optional()
-    .transform((v) => (v === "" ? undefined : v)),
+    .transform((v) => (v === "" ? undefined : v))
+    .pipe(z.string().email("Invalid email address").optional()),
 });
 
 export const loginSchema = z.object({
