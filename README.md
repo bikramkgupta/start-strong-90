@@ -1,36 +1,128 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Start Strong 90 — Your First 90 Days
 
-## Getting Started
+A practical onboarding system for learning fast, building trust, and delivering early wins. Built with Next.js 16, PostgreSQL, and deployed on DigitalOcean App Platform.
 
-First, run the development server:
+## Features
+
+- **Structured 90-Day Plan**: 3 phases, 18 milestones, 82 actionable subtasks based on proven first-90-days principles
+- **Progress Tracking**: Visual progress rings, phase bars, and milestone completion
+- **Integrated Notes**: Capture observations, questions, and reflections alongside each milestone
+- **Summary Reports**: Print-ready progress reports with phase breakdowns
+- **Remember Me**: Extended session support for convenience
+- **Password Recovery**: Email-based forgot password flow with secure reset tokens
+- **Session-Based Auth**: Secure HTTP-only cookies with bcrypt password hashing
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router, Server Actions, TypeScript)
+- **UI**: shadcn/ui, Tailwind CSS v4, lucide-react
+- **Database**: PostgreSQL with Drizzle ORM
+- **Auth**: bcrypt + secure session cookies
+- **Validation**: zod
+- **Testing**: Playwright (E2E), Vitest (unit)
+- **Deployment**: DigitalOcean App Platform
+
+## Local Development
+
+### Prerequisites
+
+- Node.js 20+
+- pnpm 9+
+- PostgreSQL 15+ (or Docker)
+
+### Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# Clone the repository
+git clone https://github.com/bikramkgupta/start-strong-90.git
+cd start-strong-90
+
+# Install dependencies
+pnpm install
+
+# Start PostgreSQL (Docker)
+docker run -d --name ss90-pg -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=start_strong_90 -p 5432:5432 postgres:16-alpine
+
+# Copy environment variables
+cp .env.example .env.local
+# Edit .env.local with your database credentials
+
+# Push schema to database
+pnpm db:push
+
+# Start dev server
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Running Tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Install Playwright browsers (first time)
+npx playwright install chromium
 
-## Learn More
+# Run E2E tests
+pnpm test:e2e
 
-To learn more about Next.js, take a look at the following resources:
+# Run unit tests
+pnpm test
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/
+│   ├── actions/        # Server actions (auth, plan)
+│   ├── api/            # API routes
+│   ├── dashboard/      # Authenticated dashboard
+│   ├── forgot-password/
+│   ├── login/
+│   ├── milestone/[id]/ # Milestone detail
+│   ├── plan/           # Plan view with phase tabs
+│   ├── register/
+│   ├── reset-password/
+│   ├── settings/
+│   ├── summary/        # Progress summary/report
+│   └── page.tsx        # Landing page
+├── components/
+│   ├── ui/             # shadcn/ui components
+│   ├── app-shell.tsx   # Authenticated layout
+│   ├── note-editor.tsx
+│   ├── plan-view.tsx
+│   ├── progress-ring.tsx
+│   └── task-check-item.tsx
+├── db/
+│   ├── index.ts        # Database connection
+│   ├── schema.ts       # Drizzle schema
+│   └── seed.ts         # 90-day framework seed data
+└── lib/
+    ├── auth.ts         # Session management
+    ├── email.ts        # SMTP for password reset
+    ├── queries.ts      # Data queries
+    ├── rate-limit.ts   # Rate limiting
+    ├── utils.ts
+    └── validations.ts  # Zod schemas
+```
 
-## Deploy on Vercel
+## Environment Variables
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `DATABASE_URL` | Yes | PostgreSQL connection string |
+| `SESSION_SECRET` | Yes | Random string for session security |
+| `APP_URL` | Yes | Base URL for reset links |
+| `SMTP_HOST` | No | SMTP server for emails |
+| `SMTP_PORT` | No | SMTP port (default: 587) |
+| `SMTP_USER` | No | SMTP username |
+| `SMTP_PASS` | No | SMTP password |
+| `SMTP_FROM` | No | From address for emails |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+See [docs/deployment.md](docs/deployment.md) for DigitalOcean App Platform deployment instructions.
+
+## License
+
+MIT
